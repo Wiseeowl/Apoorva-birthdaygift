@@ -103,6 +103,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let noScale = 1.0;
     let yesScale = 1.0;
     let dodgeCount = 0;
+    let originalLeft = null;
+    let originalRight = null;
     
     const funnyPhrases = [
       "No 💔",
@@ -120,18 +122,24 @@ document.addEventListener('DOMContentLoaded', () => {
       // Add custom visual moving animation
       noBtn.classList.add('moving-away');
 
-      // Get dimensions of container and card to lock bounds
       const containerRect = container.getBoundingClientRect();
-      const btnRect = noBtn.getBoundingClientRect();
-
-      // Ensure teleportation coordinates are strictly inside the bounding box
-      const maxX = containerRect.width - btnRect.width;
-      const maxY = containerRect.height - btnRect.height;
       
-      // Calculate random translation bounds inside container
-      // Add absolute offsetting to avoid overlaps with the Yes button
-      let randomX = Math.random() * maxX - (containerRect.width / 2 - btnRect.width / 2);
-      let randomY = Math.random() * 80 - 40; // Max 40px up or down
+      // Calculate original bounds dynamically on first trigger when active and visible
+      if (originalLeft === null) {
+        const prevTransform = noBtn.style.transform;
+        noBtn.style.transform = 'none';
+        const btnRect = noBtn.getBoundingClientRect();
+        originalLeft = btnRect.left - containerRect.left;
+        originalRight = containerRect.right - btnRect.right;
+        noBtn.style.transform = prevTransform;
+      }
+
+      // Keep teleportation bounds strictly inside the container
+      const minX = -originalLeft + 8;
+      const maxX = originalRight - 8;
+      
+      let randomX = Math.random() * (maxX - minX) + minX;
+      let randomY = Math.random() * 60 - 30; // Max 30px up or down
 
       // Shrink No button and grow Yes button for comedic effect
       dodgeCount++;
@@ -215,9 +223,51 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Tapping directly on the Polaroid stack cycles photos
+  // Swipe and Tap support for Polaroid stack
   const polaroidDeck = document.getElementById('polaroid-deck');
-  polaroidDeck.addEventListener('click', () => {
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchEndX = 0;
+  let touchEndY = 0;
+  let swipeOccurred = false;
+
+  polaroidDeck.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+
+  polaroidDeck.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    touchEndY = e.changedTouches[0].screenY;
+    
+    const diffX = touchEndX - touchStartX;
+    const diffY = touchEndY - touchStartY;
+    const threshold = 40; // minimum swipe distance in px
+
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > threshold) {
+      swipeOccurred = true;
+      if (diffX < 0) {
+        // Swipe left -> next photo
+        let nextIndex = (currentPhotoIndex + 1) % polaroids.length;
+        showPhoto(nextIndex);
+      } else {
+        // Swipe right -> previous photo
+        let prevIndex = (currentPhotoIndex - 1 + polaroids.length) % polaroids.length;
+        showPhoto(prevIndex);
+      }
+      // Reset swipe flag after a brief delay to let click event handler run and get blocked
+      setTimeout(() => {
+        swipeOccurred = false;
+      }, 50);
+    }
+  }, { passive: true });
+
+  polaroidDeck.addEventListener('click', (e) => {
+    // Block click trigger if a swipe gesture just occurred
+    if (swipeOccurred) {
+      e.stopPropagation();
+      return;
+    }
     let nextIndex = (currentPhotoIndex + 1) % polaroids.length;
     showPhoto(nextIndex);
   });

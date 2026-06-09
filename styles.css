@@ -41,14 +41,20 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  position: fixed;
+}
+
 body {
   font-family: var(--font-main);
   background-color: var(--bg-gradient-start);
   color: var(--text-dark);
-  min-height: 100vh;
-  width: 100vw;
-  overflow: hidden; /* Prevent scrolling outside sections */
-  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -115,7 +121,8 @@ body {
 #app {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: 100%;
+  height: 100dvh;
   max-width: 500px;
   display: flex;
   justify-content: center;
@@ -218,6 +225,7 @@ h1, h2, h3 {
   justify-content: center;
   gap: 8px;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  touch-action: manipulation;
 }
 
 .btn-primary {
@@ -592,6 +600,7 @@ h1, h2, h3 {
   position: relative;
   width: 250px;
   height: 290px;
+  touch-action: manipulation;
 }
 
 .polaroid {
@@ -682,6 +691,7 @@ h1, h2, h3 {
   background: rgba(244, 63, 94, 0.25);
   cursor: pointer;
   transition: all 0.3s ease;
+  touch-action: manipulation;
 }
 
 .dot.active {
@@ -722,6 +732,7 @@ h1, h2, h3 {
   box-shadow: 0 12px 36px rgba(244, 63, 94, 0.15);
   transform-style: preserve-3d;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 /* Envelope Flaps */
@@ -1016,6 +1027,86 @@ h1, h2, h3 {
   .polaroid-img-wrapper { height: 160px; }
 }
 
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 16px;
+    border-radius: 20px;
+  }
+  .q-title {
+    font-size: 1.35rem;
+  }
+  .q-desc {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+  .question-text {
+    font-size: 1.15rem;
+    margin-bottom: 20px;
+  }
+  .cute-gif-container {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 15px;
+  }
+  .btn {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+  .heart-container {
+    margin: 20px auto;
+    width: 120px;
+    height: 120px;
+  }
+  .pulsing-heart {
+    width: 80px;
+    height: 80px;
+  }
+  .pulse-ring {
+    width: 110px;
+    height: 110px;
+  }
+  .polaroid-stack {
+    width: 220px;
+    height: 260px;
+  }
+  .polaroid-img-wrapper {
+    height: 160px;
+  }
+  .caption-text {
+    font-size: 0.7rem;
+  }
+  .counter-timer {
+    gap: 6px;
+  }
+  .time-block {
+    padding: 6px 2px;
+  }
+  .time-num {
+    font-size: 1.1rem;
+  }
+  .time-label {
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .envelope-wrapper {
+    transform: scale(0.85);
+  }
+  .envelope-wrapper.open-state {
+    transform: translateY(90px) scale(0.85);
+  }
+}
+
+@media (max-width: 330px) {
+  .envelope-wrapper {
+    transform: scale(0.75);
+  }
+  .envelope-wrapper.open-state {
+    transform: translateY(75px) scale(0.75);
+  }
+}
+
 /* ==========================================================================
    IMAGE & RANGE SLIDER CUSTOM STYLES
    ========================================================================== */
@@ -1073,6 +1164,7 @@ h1, h2, h3 {
   backdrop-filter: blur(4px);
   cursor: pointer;
   transition: background 0.3s ease;
+  touch-action: manipulation;
 }
 
 .gallery-slider:hover {
