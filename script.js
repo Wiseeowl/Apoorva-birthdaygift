@@ -325,12 +325,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Letter Acceptance Button triggers Celebration
+  // Letter Acceptance Button triggers the Be My Girlfriend Question page
   const letterAcceptBtn = document.getElementById('letter-accept-btn');
   letterAcceptBtn.addEventListener('click', (e) => {
     e.stopPropagation(); // Stop envelope click bubble
-    goToSlide('slide-celebration');
+    goToSlide('slide-q-back');
   });
+
+  // Slide 7.5: Girlfriend Question Page Button Handlers
+  const backYes = document.getElementById('back-yes');
+  const backNo = document.getElementById('back-no');
+
+  if (backYes) {
+    backYes.addEventListener('click', () => {
+      goToSlide('slide-celebration');
+    });
+  }
+
+  if (backNo) {
+    backNo.addEventListener('click', () => {
+      goToSlide('slide-letter');
+    });
+  }
 
 
   // ==========================================================================
