@@ -779,10 +779,15 @@ h1, h2, h3 {
   content: '❤️';
   position: absolute;
   left: -15px;
-  top: -120px;
+  top: 90px;
   font-size: 2rem;
   z-index: 50;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+  transition: transform 0.6s ease-in-out;
+}
+
+.envelope.open .envelope-flap::after {
+  transform: rotateX(180deg);
 }
 
 /* Open Envelope Animation State */
