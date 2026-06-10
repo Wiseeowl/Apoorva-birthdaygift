@@ -77,6 +77,7 @@ body {
   filter: blur(80px);
   opacity: 0.6;
   animation: floatOrb 25s infinite alternate ease-in-out;
+  will-change: transform;
 }
 
 .orb-1 {
@@ -102,16 +103,16 @@ body {
   background: #ffecd2;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-50%, -50%, 0);
   animation-delay: -10s;
 }
 
 @keyframes floatOrb {
   0% {
-    transform: translate(0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   100% {
-    transform: translate(80px, 50px) scale(1.15);
+    transform: translate3d(80px, 50px, 0) scale(1.15);
   }
 }
 
@@ -571,8 +572,8 @@ h1, h2, h3 {
 
 /* Custom runaway animation properties */
 .moving-away {
-  transition: top 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.15),
-              left 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+  will-change: transform;
 }
 
 /* ==========================================================================
@@ -618,7 +619,8 @@ h1, h2, h3 {
   opacity: 0;
   transform: translate(-50%, -50%) rotate(-10deg) scale(0.9);
   pointer-events: none;
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
 }
 
 /* Custom stacked overlapping styles */
@@ -749,6 +751,7 @@ h1, h2, h3 {
   position: relative;
   margin: 30px 0 50px;
   transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+  will-change: transform;
 }
 
 .envelope-wrapper.open-state {
@@ -793,6 +796,7 @@ h1, h2, h3 {
   z-index: 40;
   transform-origin: top;
   transition: transform 0.6s ease-in-out, z-index 0.3s ease-in-out;
+  will-change: transform;
 }
 
 .envelope-back {
@@ -842,6 +846,7 @@ h1, h2, h3 {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
   transition: transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1);
   overflow: hidden;
+  will-change: transform;
 }
 
 .envelope.open .letter {

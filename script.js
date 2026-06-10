@@ -162,8 +162,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const randomRotate = (Math.random() * 30) - 15;
 
       // Apply transforms
-      noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${noScale}) rotate(${randomRotate}deg)`;
-      yesBtn.style.transform = `scale(${yesScale})`;
+      noBtn.style.transform = `translate3d(${randomX}px, ${randomY}px, 0) scale(${noScale}) rotate(${randomRotate}deg)`;
+      yesBtn.style.transform = `scale(${yesScale}) translate3d(0, 0, 0)`;
 
       // Change button text humorously
       const phraseIndex = Math.min(dodgeCount, funnyPhrases.length - 1);
