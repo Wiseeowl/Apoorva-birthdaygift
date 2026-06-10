@@ -8,11 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================================================
-  // NAVIGATION SLIDES ENGINE
+  // NAVIGATION SLIDES ENGINE WITH HISTORY ROUTING
   // ==========================================================================
   const slides = document.querySelectorAll('.slide');
-  
-  function goToSlide(slideId) {
+  const resetRunawayButtons = [];
+
+  function activateSlide(slideId) {
     const currentSlide = document.querySelector('.slide.active');
     const targetSlide = document.getElementById(slideId);
     
@@ -30,6 +31,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }, 50);
     }
+
+    // Reset all runaway buttons to their initial styles on any slide transition
+    resetRunawayButtons.forEach(reset => reset());
+  }
+
+  // Set up hash change routing (handling browser Back/Forward navigation)
+  window.addEventListener('hashchange', () => {
+    const slideId = window.location.hash.slice(1);
+    if (slideId) {
+      activateSlide(slideId);
+    } else {
+      activateSlide('slide-intro');
+    }
+  });
+
+  // Navigate to slide helper that pushes a new history state
+  function goToSlide(slideId) {
+    window.location.hash = slideId;
   }
 
   // Slide 1 Heart Click Handler
@@ -37,6 +56,15 @@ document.addEventListener('DOMContentLoaded', () => {
   startBtn.addEventListener('click', () => {
     goToSlide('slide-q-trust');
   });
+
+  // Handle initial page load
+  const initialHash = window.location.hash.slice(1);
+  if (initialHash) {
+    activateSlide(initialHash);
+  } else {
+    activateSlide('slide-intro');
+    window.history.replaceState(null, '', '#slide-intro');
+  }
 
 
   // ==========================================================================
@@ -86,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let dodgeCount = 0;
     let originalLeft = null;
     let originalRight = null;
+    const originalText = noBtn.textContent;
     
     const funnyPhrases = [
       "No 💔",
@@ -140,6 +169,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const phraseIndex = Math.min(dodgeCount, funnyPhrases.length - 1);
       noBtn.textContent = funnyPhrases[phraseIndex];
     }
+
+    // Reset button styles and text
+    function reset() {
+      noScale = 1.0;
+      yesScale = 1.0;
+      dodgeCount = 0;
+      noBtn.style.transform = 'none';
+      yesBtn.style.transform = 'none';
+      noBtn.textContent = originalText;
+    }
+
+    // Register reset handler globally
+    resetRunawayButtons.push(reset);
 
     // Dodging on Desktop (Hover)
     noBtn.addEventListener('mouseenter', runawayAction);
