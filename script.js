@@ -350,6 +350,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Second Envelope Interaction (Hindi Letter on No)
+  const loveEnvelopeNo = document.getElementById('love-envelope-no');
+  const envelopeInstructionNo = document.getElementById('envelope-instruction-no');
+  let envelopeNoOpened = false;
+
+  if (loveEnvelopeNo) {
+    loveEnvelopeNo.addEventListener('click', () => {
+      if (!envelopeNoOpened) {
+        loveEnvelopeNo.classList.add('open');
+        loveEnvelopeNo.parentElement.classList.add('open-state');
+        envelopeNoOpened = true;
+        if (envelopeInstructionNo) {
+          envelopeInstructionNo.textContent = "Click inside to read my message... 💌";
+        }
+      }
+    });
+  }
+
   // Letter Acceptance Button triggers the Be My Girlfriend Question page
   const letterAcceptBtn = document.getElementById('letter-accept-btn');
   letterAcceptBtn.addEventListener('click', (e) => {
@@ -369,7 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (backNo) {
     backNo.addEventListener('click', () => {
-      goToSlide('slide-letter');
+      goToSlide('slide-letter-no');
     });
   }
 
