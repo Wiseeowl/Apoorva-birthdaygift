@@ -5,25 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ==========================================================================
-  // CONFIGURATION & SOUND
-  // ==========================================================================
-  const bgMusic = document.getElementById('bg-music');
-  let audioStarted = false;
 
-  // Sound trigger on initial heart click
-  function startAudio() {
-    if (!audioStarted) {
-      bgMusic.play()
-        .then(() => {
-          audioStarted = true;
-          console.log("Background music started playing.");
-        })
-        .catch(err => {
-          console.log("Audio autoplay blocked or failed:", err);
-        });
-    }
-  }
 
   // ==========================================================================
   // NAVIGATION SLIDES ENGINE
@@ -53,7 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Slide 1 Heart Click Handler
   const startBtn = document.getElementById('start-btn');
   startBtn.addEventListener('click', () => {
-    startAudio();
     goToSlide('slide-q-trust');
   });
 
