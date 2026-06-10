@@ -638,8 +638,11 @@ h1, h2, h3 {
   height: 190px;
   border-radius: 4px;
   overflow: hidden;
-  background: var(--accent-pastel);
+  background: #ffffff; /* Seamless white blend */
   border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .polaroid-placeholder {
@@ -650,7 +653,7 @@ h1, h2, h3 {
 .polaroid img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* Do not crop the memory photos */
 }
 
 .polaroid-caption {
