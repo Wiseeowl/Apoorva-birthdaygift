@@ -206,6 +206,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const polaroids = document.querySelectorAll('.polaroid');
   const dots = document.querySelectorAll('.dot');
   const galleryRange = document.getElementById('gallery-range');
+
+  // Dynamic aspect ratio adjustments for custom sizing
+  function adjustPolaroidRatio(img) {
+    if (!img.complete || img.naturalWidth === 0) return;
+    const ratio = img.naturalWidth / img.naturalHeight;
+    const polaroid = img.closest('.polaroid');
+    if (!polaroid) return;
+    
+    polaroid.classList.remove('is-landscape', 'is-portrait-3-4', 'is-portrait-tall');
+    
+    if (ratio > 1.2) {
+      polaroid.classList.add('is-landscape');
+    } else if (ratio < 0.6) {
+      polaroid.classList.add('is-portrait-tall');
+    } else {
+      polaroid.classList.add('is-portrait-3-4');
+    }
+  }
+
+  document.querySelectorAll('.polaroid img').forEach(img => {
+    if (img.complete) {
+      adjustPolaroidRatio(img);
+    }
+    img.addEventListener('load', () => adjustPolaroidRatio(img));
+  });
   let currentPhotoIndex = 0;
 
   function showPhoto(index) {

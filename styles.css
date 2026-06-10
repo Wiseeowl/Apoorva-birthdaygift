@@ -599,16 +599,16 @@ h1, h2, h3 {
 .polaroid-stack {
   position: relative;
   width: 250px;
-  height: 290px;
+  height: 410px;
   touch-action: manipulation;
 }
 
 .polaroid {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 50%;
+  left: 50%;
   width: 100%;
-  height: 100%;
+  height: auto;
   background: var(--text-white);
   padding: 12px 12px 18px;
   border-radius: 6px;
@@ -616,7 +616,7 @@ h1, h2, h3 {
   display: flex;
   flex-direction: column;
   opacity: 0;
-  transform: rotate(-10deg) scale(0.9);
+  transform: translate(-50%, -50%) rotate(-10deg) scale(0.9);
   pointer-events: none;
   transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -624,36 +624,65 @@ h1, h2, h3 {
 /* Custom stacked overlapping styles */
 .polaroid.active {
   opacity: 1;
-  transform: rotate(0deg) scale(1);
+  transform: translate(-50%, -50%) rotate(0deg) scale(1);
   z-index: 10;
   pointer-events: auto;
 }
 
 .polaroid:nth-child(odd).active {
-  transform: rotate(2deg) scale(1.02);
+  transform: translate(-50%, -50%) rotate(2deg) scale(1.02);
 }
 
 .polaroid-img-wrapper {
+  position: relative;
   width: 100%;
   height: 190px;
   border-radius: 4px;
   overflow: hidden;
   background: #ffffff; /* Seamless white blend */
   border: 1px solid rgba(0, 0, 0, 0.05);
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .polaroid-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  z-index: 1;
 }
 
 .polaroid img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain; /* Do not crop the memory photos */
+  object-fit: cover;
+  z-index: 2;
+  background: #ffffff;
+}
+
+/* Dynamic Aspect Ratio Classes */
+.polaroid.is-landscape {
+  height: auto;
+}
+.polaroid.is-landscape .polaroid-img-wrapper {
+  height: 150px;
+}
+
+.polaroid.is-portrait-3-4 {
+  height: auto;
+}
+.polaroid.is-portrait-3-4 .polaroid-img-wrapper {
+  height: 280px;
+}
+
+.polaroid.is-portrait-tall {
+  height: auto;
+}
+.polaroid.is-portrait-tall .polaroid-img-wrapper {
+  height: 340px;
 }
 
 .polaroid-caption {
@@ -1031,8 +1060,11 @@ h1, h2, h3 {
   }
   .q-title { font-size: 1.25rem; }
   .question-text { font-size: 1.1rem; margin-bottom: 20px; }
-  .polaroid-stack { width: 220px; height: 260px; }
+  .polaroid-stack { width: 220px; height: 350px; }
   .polaroid-img-wrapper { height: 160px; }
+  .polaroid.is-landscape .polaroid-img-wrapper { height: 120px; }
+  .polaroid.is-portrait-3-4 .polaroid-img-wrapper { height: 245px; }
+  .polaroid.is-portrait-tall .polaroid-img-wrapper { height: 290px; }
 }
 
 @media (max-width: 480px) {
@@ -1075,10 +1107,19 @@ h1, h2, h3 {
   }
   .polaroid-stack {
     width: 220px;
-    height: 260px;
+    height: 350px;
   }
   .polaroid-img-wrapper {
     height: 160px;
+  }
+  .polaroid.is-landscape .polaroid-img-wrapper {
+    height: 120px;
+  }
+  .polaroid.is-portrait-3-4 .polaroid-img-wrapper {
+    height: 245px;
+  }
+  .polaroid.is-portrait-tall .polaroid-img-wrapper {
+    height: 290px;
   }
   .caption-text {
     font-size: 0.7rem;
