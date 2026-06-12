@@ -368,11 +368,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Letter Acceptance Button triggers the Be My Girlfriend Question page
+  // Letter Acceptance Button triggers the Celebration Screen directly ( Girlfriend Q & Hindi Letter slides are hidden/bypassed)
   const letterAcceptBtn = document.getElementById('letter-accept-btn');
   letterAcceptBtn.addEventListener('click', (e) => {
     e.stopPropagation(); // Stop envelope click bubble
-    goToSlide('slide-q-back');
+    goToSlide('slide-celebration');
   });
 
   // Slide 7.5: Girlfriend Question Page Button Handlers
